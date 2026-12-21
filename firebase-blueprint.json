@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category for disposable food packaging and supplies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameUr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "descriptionEn": { "type": "string", "maxLength": 300 },
+        "descriptionUr": { "type": "string", "maxLength": 400 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameEn", "nameUr", "slug", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Disposable packaging product with retail and wholesale PKR pricing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameUr": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "descriptionUr": { "type": "string", "maxLength": 1200 },
+        "unitLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "retailPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "minWholesaleQty": { "type": "number" },
+        "bulkDiscountPercent": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "visualKey": { "type": "string", "maxLength": 60 },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "sku",
+        "nameEn",
+        "nameUr",
+        "categoryId",
+        "categorySlug",
+        "unitLabel",
+        "retailPrice",
+        "wholesalePrice",
+        "minWholesaleQty",
+        "bulkDiscountPercent",
+        "stockQty",
+        "active",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer retail or wholesale order saved for fulfillment and WhatsApp confirmation.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^TAJ-[0-9]{4}-[A-Z0-9]{4,8}$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "orderType": { "type": "string", "enum": ["retail", "wholesale"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array", "description": "Bounded list of up to 40 ordered line items." },
+        "itemCount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "Bank Transfer"] },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Dispatched", "Delivered", "Cancelled"]
+        },
+        "whatsappSent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerId",
+        "customerName",
+        "customerPhone",
+        "city",
+        "deliveryAddress",
+        "orderType",
+        "items",
+        "itemCount",
+        "subtotal",
+        "discountAmount",
+        "deliveryFee",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WholesaleQuote": {
+      "title": "WholesaleQuote",
+      "description": "Bulk order quotation request submitted by businesses, restaurants, or caterers.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "productsNeeded": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "estimatedQty": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "monthlyBudgetPkr": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Quoted", "Closed"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "requesterId",
+        "businessName",
+        "contactName",
+        "phone",
+        "city",
+        "productsNeeded",
+        "estimatedQty",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin user record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public business configuration for Taj Disposable Products.",
+      "type": "object",
+      "properties": {
+        "businessNameEn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "businessNameUr": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "whatsappNumber": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "phoneDisplay": { "type": "string", "maxLength": 30 },
+        "storeEmail": { "type": "string", "maxLength": 120 },
+        "businessCity": { "type": "string", "maxLength": 80 },
+        "businessAddress": { "type": "string", "maxLength": 250 },
+        "deliveryFeePkr": { "type": "number" },
+        "freeDeliveryThresholdPkr": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "businessNameEn",
+        "businessNameUr",
+        "whatsappNumber",
+        "deliveryFeePkr",
+        "freeDeliveryThresholdPkr",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories managed only by authorized admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product catalog with retail and wholesale PKR pricing, managed only by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders containing customer PII. Creatable with strict validation; readable only by the owning signed-in customer or authorized admins; modifiable/deletable only by admins."
+    },
+    "/wholesaleQuotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/WholesaleQuote" },
+      "description": "Wholesale quotation requests containing contact PII. Creatable with strict validation; readable only by requester or authorized admins; modifiable/deletable only by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin UID registry managed only by existing authorized admins."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public non-sensitive store configuration readable by document ID and editable only by admins."
+    }
+  }
+}

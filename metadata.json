@@ -1,0 +1,6 @@
+{
+  "name": "Taj Disposable Products",
+  "description": "Wholesale and retail disposable food packaging storefront for Pakistan with PKR pricing, English and Urdu support, WhatsApp ordering, and an admin management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
